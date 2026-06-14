@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <!-- In Line CSS -->
+    <style>
+        /* Google Font Link */
+        @import url('https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Kufam:ital,wght@0,400..900;1,400..900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Michroma&display=swap');
+
+        :root {
+            /* Main Colors */
+            --PrimaryColor: #0B1B3D;
+            --SecondaryColor: #D4AF37;
+            --BlueColor: #00A8FF;
+            --SoftGray: #CECECE;
+            --LightGray: #F5F5F5;
+            --OffWhite: #F4F6F9;
+            --LightBlack: #1A1A1A;
+            --Black: #000000;
+            --White: #FFFFFF;
+
+            --main-color: #455ddc;
+            --pink-color: #f73463;
+            --move-color: #9646ef;
+            --orange-color: #ff862e;
+            --green-color: #43d1a7;
+
+            --dark-color: #222631;
+            --dark2-color: #2f374c;
+            --gray-color: #727c94;
+            --light-gray-color: #a0a9c0;
+
+            /* Landing Page Fonts */
+            --LandingFont: 'Almarai', sans-serif;
+            --subfont: "Kufam", sans-serif;
+            --numfont: "Michroma", sans-serif;
+
+            /* Transitions */
+            --glide: all 950ms linear(0, 0.013 1%, 0.051 2.2%, 0.404 9.8%, 0.51 12.6%, 0.602 15.5%, 0.683 18.7%, 0.754 22.2%, 0.813 26%, 0.861 30.2%, 0.9 34.8%, 0.931 40%, 0.972 52.7%, 0.992 70.2%, 1);
+            --lazy: all 1325ms linear(0, 0.009 1.4%, 0.032 2.8%, 0.131 6%, 0.265 9.1%, 0.675 17.6%, 0.88 22.8%, 0.953 25.2%, 1.014 27.7%, 1.062 30.3%, 1.094 32.9%, 1.121 37.2%, 1.121 42.2%, 1.102 46.7%, 1.019 61.2%, 0.989 71.5%, 0.985 81.1%, 1);
+            --sine: all 0.3s cubic-bezier(0.36, 0, 0.64, 1);
+            --linear: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --easeOutBack: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --easeInBack: all 0.6s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+            --spring: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+
+            /* Width Containers */
+            --containerLarge: 1140px;
+            --containerMedium: 960px;
+            --containerSmall: 90%;
+        }
+
+        *,
+        *::before,
+        *::after {
+            padding: 0;
+            margin: 0;
+            -webkit-box-sizing: border-box;
+            -moz-box-sizing: border-box;
+            box-sizing: border-box;
+            text-decoration: none;
+            list-style: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: var(--containerLarge);
+            margin: 0 auto;
+        }
+
+        @media (max-width: 992px) {
+            .container {
+                max-width: var(--containerMedium);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                max-width: var(--containerSmall);
+            }
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /*  Start Scroll Bar  */
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--PrimaryColor);
+            box-shadow: 0 5px 30px rgba(12, 1, 22, 0.204);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: var(--SecondaryColor);
+        }
+
+        /*  End Scroll Bar  */
+
+        /*  Start Select Style  */
+
+        ::selection {
+            background-color: var(--SecondaryColor);
+            color: var(--White);
+        }
+
+        /*  End Select Style  */
+
+        img {
+            display: block;
+            object-fit: cover;
+        }
+
+        button {
+            background: none;
+            outline: none;
+            padding: 0;
+            border: none;
+            cursor: pointer;
+            line-height: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-family: var(--LandingFont);
+            transition: var(--linear);
+        }
+
+        body {
+            font-family: var(--LandingFont);
+            background: var(--PrimaryColor);
+        }
+
+
+        /* Start Header */
+
+        header {
+            width: var(--containerLarge);
+            position: fixed;
+            top: 25px;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            display: inline-grid;
+            z-index: 99999;
+        }
+
+        header nav {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        header nav .logo a img {
+            width: 150px;
+            background-color: rgba(11, 27, 61, 0.25);
+            border: 1px solid var(--PrimaryColor);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
+        }
+        
+        header nav ul.nav-links {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 15px;
+            padding: 1.5em;
+            background-color: rgba(11, 27, 61, 0.25);
+            border: 1px solid var(--PrimaryColor);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
+        }
+
+        header nav ul.nav-links li a {
+            font-size: 20px;
+            padding: 1em;
+            color: var(--SoftGray);
+            font-weight: 800;
+            transition: var(--linear);
+        }
+
+        header nav ul.nav-links li a:hover {
+            color: var(--SecondaryColor);
+        }
+
+        i {
+            padding: 0;
+            line-height: 0;
+        }
+
+        .menubtn {
+            width: 35px;
+            height: 35px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5em;
+            background-color: rgba(11, 27, 61, 0.25);
+            border: 1px solid var(--PrimaryColor);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            font-size: 20px;
+            box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
+        }
+        
+        .menubtn .open,
+        .menubtn .close {
+            font-size: 20px;
+            color: var(--LightGray);
+            transition: var(--sine);
+        }
+        
+        .menubtn .open:hover,
+        .menubtn .close:hover {
+            color: var(--SecondaryColor);
+        }
+
+        .menubtn.active .open {
+            display: none;
+        }
+
+        .menubtn .close {
+            display: none;
+        }
+
+        .menubtn.active .close {
+            display: block;
+        }
+
+        header .mobile {
+            position: relative;
+        }
+
+        header .mobile .mobile-links {
+            position: absolute;
+            left: 0;
+            top: -10px;
+            text-align: center;
+            width: 100%;
+            height: 0;
+            padding: 0em 1.5em;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--lazy);
+            overflow: hidden;
+            background-color: rgba(11, 27, 61, 0.25);
+            border: 1px solid var(--PrimaryColor);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            font-size: 20px;
+            box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
+        }
+
+        header .mobile .mobile-links.active {
+            top: 10px;
+            opacity: 1;
+            visibility: visible;
+            height: max-content;
+            padding: 1.5em 1.5em;
+        }
+
+        header .mobile .mobile-links li {
+            padding-block: 0.75em;
+        }
+
+        header .mobile .mobile-links li a {
+            position: relative;
+            color: var(--LightGray);
+        }
+
+        header .mobile .mobile-links li a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -12px;
+            background-color: var(--BlueColor);
+            width: 0%;
+            height: 2px;
+            transition: var(--spring);
+            box-shadow: 0 0 20px 1px #00A8FF;
+        }
+
+        header .mobile .mobile-links li a:hover::after {
+            width: 100%;
+            transition: var(--spring);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                width: 90%;
+            }
+
+            header nav .logo a img {
+                width: 100px;
+            }
+
+            header nav ul.nav-links {
+                display: none;
+            }
+
+            .menubtn {
+                display: flex;
+            }
+        }
+
+        /* End Header */
+
+        /* Start Hero Section */
+
+        .hero {
+            padding-block: 100px;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+            background: hwb(221 4% 76% / 0.4);
+        }
+
+        .hero video {
+            filter: blur(10px) contrast(150%);
+            scale: 1.05;
+            position: absolute;
+            width: 100vw;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -999;
+        }
+
+        .hero .row {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            height: 100vh;
+        }
+
+        .hero .row .right h1 {
+            width: 50%;
+            font-weight: 800;
+            font-size: 4em;
+            margin-bottom: 25px;
+            color: var(--BlueColor);
+        }
+        
+        .hero .row .right p {
+            width: 65%;
+            font-weight: 400;
+            line-height: 40px;
+            font-size: 1.4em;
+            margin-bottom: 25px;
+            color: var(--LightGray);
+        }
+
+        .hero .row .right .btn {
+            line-height: 1;
+            cursor: pointer;
+            padding: 0.75em 1em;
+            color: #fff;
+            border: 1px solid var(--PrimaryColor);
+            font-weight: 700;
+            border-radius: 2em;
+            font-size: 1rem;
+            box-shadow: 0 0.7em 1.5em -0.5em hsla(200, 100%, 50%, 0.25);
+            transition: var(--sine);
+        }
+
+        .hero .row .right .btn.primary {
+            margin-left: 15px;
+            background-image: linear-gradient(to right top, #003176, #054c98, #0869ba, #0688dd, #00a8ff);
+        }
+        
+        .hero .row .right .btn.secondary {
+            margin-right: 10px;
+            background: var(--SecondaryColor);
+        }
+
+        .hero .row .right .btn:hover {
+            border-color: var(--BlueColor);
+        }
+
+        .hero .row .right .btn.secondary:hover {
+            border-color: var(--SoftGray);
+        }
+
+        .hero .row .left img {
+            width: 450px;
+            animation: floating 2s cubic-bezier(0.36, 0, 0.64, 1) infinite;
+            transform: var(--sine);
+        }
+
+        @keyframes floating {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding-block: 50px;
+                text-align: center;
+            }
+
+            .hero video {
+                filter: blur(2px);
+                scale: 5;
+                height: 100%;
+            }
+
+            .hero .row {
+                flex-direction: column-reverse;
+                justify-content: center;
+                height: max-content;
+            }
+
+            .hero .row .right {
+                background: rgba(0, 0, 0, 0.2);
+                padding: 1em;
+                border-radius: 30px;
+                backdrop-filter: blur(50px);
+            }
+
+            .hero .row .right h1 {
+                width: 100%;
+            }
+
+            .hero .row .right p {
+                width: 100%;
+            }
+            
+            .hero .row .left img {
+                width: 350px;
+            }
+        }
+
+        /* End Hero Section */
+
+        /* Start About Section */
+
+        .about {
+            padding-block: 100px;
+            height: fit-content;
+            overflow-x: hidden;
+        }
+
+        .about .row {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 45px;
+            border-bottom: 1px solid rgba(206, 206, 206, 0.10);
+        }
+
+        .about .row .right img {
+            width: 450px;
+            animation: floating 2s cubic-bezier(0.36, 0, 0.64, 1) infinite;
+        }
+
+        .about .row .left .title p {
+            font-size: 1.0em;
+            font-weight: 700;
+            color: var(--SecondaryColor);
+        }
+
+        .about .row .left .title h1 {
+            color: var(--OffWhite);
+        }
+
+        .about .row .left .ditails {
+            margin-top: 25px;
+        }
+
+        .about .row .left .ditails .slogan {
+            font-family: var(--subfont);
+            color: var(--BlueColor);
+            font-size: 1.2em;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+        
+        .word {
+            opacity: 0;
+            filter: blur(10px);
+            transform: translateY(30px);
+            animation: textype 4s linear infinite;
+        }
+
+        .word:nth-child(1) {animation-delay: 0.8s;}
+        .word:nth-child(2) {animation-delay: 1.0s;}
+        .word:nth-child(3) {animation-delay: 1.2s;}
+
+        @keyframes textype {
+            0% {
+                opacity: 0;
+                filter: blur(10px);
+                transform: translateY(130px);
+            }
+            25% {
+                opacity: 1;
+                filter: blur(0px);
+                transform: translateY(0px);
+            }
+            75% {
+                opacity: 1;
+                filter: blur(0px);
+                transform: translateY(0px);
+            }
+            100% {
+                opacity: 0;
+                filter: blur(10px);
+                transform: translateY(130px);
+            }
+        }
+
+        .about .row .left .ditails .info1 h3 {
+            font-size: 1.7em;
+            color: var(--SecondaryColor);
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .about .row .left .ditails .info1 p {
+            font-size: 1em;
+            color: var(--LightGray);
+            line-height: 2;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+        
+        .about .row .left .ditails .info1 p strong {
+            color: var(--SecondaryColor);
+            font-weight: 800;
+        }
+
+        .about .info2 {
+            padding-block: 25px;
+            border-bottom: 1px solid rgba(206, 206, 206, 0.10);
+        }
+        
+        .about .info2 h3 {
+            font-size: 1.7em;
+            color: var(--SecondaryColor);
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+        
+        .about .info2 ul {
+            font-size: 1.1em;
+            color: var(--LightGray);
+            line-height: 2;
+            margin-right: 15px;
+        }
+        
+        .about .info2 ul li {
+            list-style: disc outside;
+            text-align: justify;
+            padding-block: 0.5em;
+        }
+        
+        .about .info2 ul li:not(:last-child) {
+            border-bottom: 1px solid rgba(206, 206, 206, 0.10);
+        }
+        
+        .about .info2 ul li strong {
+            color: var(--BlueColor);
+            font-size: 1.2em;
+            margin-left: 5px;
+        }
+
+        .about .footer_title {
+            text-align: center;
+            padding-block: 25px;
+            color: var(--SecondaryColor);
+        }
+
+        
+        @media (max-width: 768px) {
+            .about {
+                padding-block: 50px;
+                text-align: center;
+            }
+
+            .about .row {
+                flex-direction: column;
+            }
+
+            .about .row .right img {
+                width: 250px;
+            }
+        }
+
+        /* End About Section */
+
+        /* Start Benefits Section */
+
+        .benefits {
+            padding-block: 100px;
+            background: rgba(26, 26, 26, 0.3);
+        }
+
+        .benefits .benefithead {
+            text-align: center;
+        }
+
+        .benefits .benefithead span {
+            position: relative;
+            color: var(--OffWhite);
+            background-color: #0B1B3D;
+            border-radius: 25px;
+            padding: 1em 2em;
+            padding-right: 3.5em;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: fit-content;
+            margin: 0 auto;
+        }
+        
+        .benefits .benefithead span::before {
+            position: absolute;
+            content: '';
+            right: 35px;
+            border-radius: 50%;
+            width: 10px;
+            height: 10px;
+            background: var(--pink-color);
+            animation: fliking 2s linear infinite;
+        }
+
+        @keyframes fliking {
+            0% {
+                box-shadow: 0 0 0 0 rgba(247, 52, 98, 0.7);
+            }
+            40% {
+                box-shadow: 0 0 0 10px rgba(219, 26, 26, 0);
+            }
+            80% {
+                box-shadow: 0 0 0 10px rgba(219, 26, 26, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(219, 26, 26, 0);
+            }
+        }
+
+        .benefits .benefithead h2 {
+            color: var(--SecondaryColor);
+            padding-block: 40px;
+            font-size: 2em;
+        }
+
+        .benefits .benefitesgrid {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: calc(100% / 3);
+            gap: 25px;
+        }
+
+        .benefits .benefitesgrid .card {
+            background-color: var(--PrimaryColor);
+            padding: 3em 1em;
+            border-radius: 20px;
+            transition: var(--lazy);
+        }
+
+        .benefits .benefitesgrid .card .cardheader {
+            padding-block: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 163px;
+        }
+
+        .benefits .benefitesgrid .card .cardheader .group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-bottom: 15px;
+            gap: 15px;
+        }
+
+        .benefits .benefitesgrid .card .cardheader .group i {
+            line-height: 0;
+            padding: 0;
+            margin-bottom: 15px;
+        }
+
+        .benefits .benefitesgrid .card .cardheader .group i.bx-crown {
+            color: #FFD700;
+            font-size: 2em;
+            box-shadow: 0 0 20px 5px #FFD700;
+        }
+
+        .benefits .benefitesgrid .card .cardheader .group i.bx-group {
+            color: #FF00D4;
+            font-size: 2em;
+            box-shadow: 0 0 20px 5px #FF00D4;
+        }
+
+        .benefits .benefitesgrid .card .cardheader .group i.bx-key-alt {
+            color: #00AAFF;
+            font-size: 2em;
+            box-shadow: 0 0 20px 5px #00AAFF;
+        }
+
+        .benefits .benefitesgrid .card .cardheader .group p {
+            font-size: 1.5em;
+            font-weight: 800;
+            line-height: 1.5;
+            color: var(--OffWhite);
+        }
+
+        .benefits .benefitesgrid .card .cardheader span {
+            font-size: 1.0em;
+            font-weight: 400;
+            color: var(--gray-color);
+        }
+
+        .benefits .benefitesgrid .card .cardbody ul {
+            padding-right: 1em;
+            padding-left: 1em;
+            color: var(--SoftGray);
+            font-size: 1.02em;
+        }
+
+        .benefits .benefitesgrid .card .cardbody ul li strong {
+            color: var(--orange-color);
+        }
+
+        .benefits .benefitesgrid .card .cardbody ul li {
+            list-style: disc outside;
+            text-align: justify;
+            padding-block: 0.75em;
+            line-height: 1.5;
+        }
+        
+        .benefits .benefitesgrid .card ul li:not(:last-child) {
+            border-bottom: 1px solid rgba(206, 206, 206, 0.10);
+        }
+
+        @media (max-width: 768px) {
+            .benefits {
+                /* padding-block: 50px; */
+                text-align: center;
+            }
+
+            .benefits .benefitesgrid {
+                display: grid;
+                grid-auto-flow: row;
+                grid-auto-columns: 100%;
+            }
+
+            .benefits .benefitesgrid .card {
+                height: max-content;
+            }
+
+            .benefits .benefitesgrid .card:not(:last-child) {
+                margin-bottom: 10px;
+            }
+        }
+
+        /* End Benefits Section */
+
+        /* Start FAQs Section */
+
+        .faq {
+            padding-block: 100px;
+        }
+
+        .faq .faqhead {
+            text-align: center;
+        }
+
+        .faq .faqhead span {
+            position: relative;
+            color: var(--OffWhite);
+            background-color: rgba(14, 68, 185, 0.25);
+            border: 1px solid var(--dark-color);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 1em 2em;
+            padding-right: 3.5em;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: fit-content;
+            margin: 0 auto;
+        }
+        
+        .faq .faqhead span::before {
+            position: absolute;
+            content: '';
+            right: 35px;
+            border-radius: 50%;
+            width: 10px;
+            height: 10px;
+            background: var(--pink-color);
+            animation: fliking 2s linear infinite;
+        }
+
+        .faq .faqcol {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 35px;
+        }
+
+        .faq .faqcol .accordion {
+            background: rgba(2, 12, 34, 0.4);
+            border: 1px solid rgba(206, 206, 206, 0.25);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--sine);
+        }
+
+        .faq .faqcol .accordion.active {
+            background: rgba(2, 12, 34, 0.5);
+            border-color: rgba(206, 206, 206, 0.4);
+            transition: var(--sine);
+        }
+
+        .faq .faqcol .accordion button.faqhead {
+            font-family: inherit;
+            width: 100%;
+            height: 80px;
+            padding: 16px 16px;
+            cursor: pointer;
+            display: grid;
+            align-content: center
+        }
+
+        .faq .faqcol .accordion button.faqhead h2 {
+            color: var(--LightGray);
+            font-weight: 800;
+            font-size: 22px;
+            text-align: start;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .faq .faqcol .accordion button.faqhead h2::after {
+            content: "+";
+            transition: var(--sine);
+        }
+
+
+        .faq .faqcol .accordion.active button.faqhead h2::after {
+            transform: rotate(45deg);
+            transition: var(--sine);
+        }
+
+        .faq .faqcol .accordion .faqbody {
+            max-height: 0vh;
+            max-width: 100%;
+            margin: 0 auto;
+            overflow: hidden;
+            padding: 0px 16px;
+            transition: var(--sine);
+        }
+        
+        .faq .faqcol .accordion .faqbody p {
+            font-size: 1.1em;
+            line-height: 1.7;
+        }
+
+        .faq .faqcol .accordion .faqbody p strong {
+            color: #ffd700;
+        }
+
+        .faq .faqcol .accordion.active .faqbody {
+            max-height: 100vh;
+            padding: 16px 16px;
+            color: var(--SoftGray);
+        }
+
+        @media (max-width: 768px) {
+            .faq {
+                padding-block: 50px;
+            }
+
+            .faq .faqcol .accordion button.faqhead {
+                height: 100%;
+                line-height: 1.5;
+            }
+        }
+
+        /* End FAQs Section */
+
+        /* Start Price List Section */
+
+        .pricelist {
+            padding-block: 100px;
+            background: rgba(26, 26, 26, 0.15);
+        }
+
+        .pricelist .benefithead {
+            text-align: center;
+        }
+
+        .pricelist .benefithead span {
+            position: relative;
+            color: var(--OffWhite);
+            background-color: #0B1B3D;
+            border-radius: 25px;
+            padding: 1em 2em;
+            padding-right: 3.5em;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: fit-content;
+            margin: 0 auto;
+        }
+        
+        .pricelist .benefithead span::before {
+            position: absolute;
+            content: '';
+            right: 35px;
+            border-radius: 50%;
+            width: 10px;
+            height: 10px;
+            background: var(--pink-color);
+            animation: fliking 2s linear infinite;
+        }
+
+        .pricelist .benefithead h2 {
+            color: var(--SecondaryColor);
+            padding-block: 40px;
+            font-size: 2em;
+        }
+
+        .pricelistgride {
+            display: grid;
+            grid-auto-flow: column;
+            justify-content: center;
+            justify-items: center;
+            gap: 35px;
+        }
+
+        .pricelistgride .card {
+            width: 360px;
+            padding: 0.3em;
+            border-radius: 32px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .pricelistgride .card:nth-child(1) {
+            background-image: linear-gradient(to right top, #FF8008 0%, #FFC837 51%, #FF8008 100%);
+            background-position: right bottom;
+        }
+        
+        .pricelistgride .card:nth-child(2) {
+            background-image: linear-gradient(to right top, #1FA2FF 0%, #12D8FA 51%, #1FA2FF 100%);
+            background-position: right bottom;
+        }
+        
+        .pricelistgride .card:first-child .title-card {
+            display: flex;
+            align-items: center;
+            padding: 16px 18px;
+            justify-content: space-between;
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .pricelistgride .card:first-child .title-card p {
+            font-weight: 600;
+            
+        }
+        
+        .pricelistgride .card .card-content {
+            width: 100%;
+            height: 100%;
+            background-color: var(--LightBlack);
+            border-radius: 30px;
+            color: var(--SoftGray);
+            font-size: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        
+        .pricelistgride .card .card-content .title {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--LightGray);
+        }
+        
+        .pricelistgride .card .card-content .plain :nth-child(1) {
+            font-family: var(--numfont);
+            font-size: 36px;
+            font-weight: 600;
+            color: var(--OffWhite);
+        }
+
+        .pricelistgride .card .card-content .description {
+            margin-top: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .pricelistgride .card .card-content .card-btn {
+            font-family: inherit;
+            background-image: linear-gradient(to right top, #455ddc 0%, #9646ef 100%);
+            padding: 5px;
+            border: none;
+            width: 100%;
+            height: 45px;
+            border-radius: 25px;
+            color: var(--LightGray);
+            font-size: 16px;
+            font-weight: 600;
+            transition: var(--glide);
+            cursor: pointer;
+            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.6);
+            margin-bottom: 15px;
+        }
+
+        .pricelistgride .card .card-content .card-btn:hover {
+            color: #ffffff;
+            text-shadow: 0 0 8px #fff;
+            transform: scale(1.03);
+        }
+
+        .pricelistgride .card .card-content .card-btn:active {
+            transform: scale(1);
+        }
+
+        .pricelistgride .card .card-content .card-separate {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            width: 100%;
+            font-size: 12px;
+            color: var(--SoftGray);
+        }
+
+        .pricelistgride .card .card-content .card-separate .separate {
+            width: 100%;
+            height: 1px;
+            background-color: rgb(131, 131, 131, 0.5);
+        }
+
+        .pricelistgride .card .card-content .card-list-features {
+            color: #bab9b9;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .pricelistgride .card .card-content .card-list-features .option {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            padding-block: 5px;
+        }
+
+        .pricelistgride .card .card-content .card-list-features .option i {
+            font-size: 14px;
+        }
+
+        .pricelistgride .card .card-content .card-list-features .option p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .pricelist {
+                padding-block: 50px;
+            }
+
+            .pricelist .benefithead h2 {
+                padding-block: 25px;
+                font-size: 1.2em;
+            }
+
+            .pricelistgride {
+                display: grid;
+                grid-auto-flow: row;
+                gap: 35px;
+            }
+        }
+
+        /* End Price List Section */
+        
+        /* Start Contact Section */
+
+        .contact {
+            padding-block: 100px;
+        }
+
+        .contact .contacthead {
+            text-align: center;
+        }
+
+        .contact .contacthead span {
+            position: relative;
+            color: var(--OffWhite);
+            background-color: rgba(14, 68, 185, 0.25);
+            border-radius: 25px;
+            padding: 1em 2em;
+            padding-right: 3.5em;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: fit-content;
+            margin: 0 auto;
+        }
+        
+        .contact .contacthead span::before {
+            position: absolute;
+            content: '';
+            right: 35px;
+            border-radius: 50%;
+            width: 10px;
+            height: 10px;
+            background: var(--pink-color);
+            animation: fliking 2s linear infinite;
+        }
+
+        .contact .contacthead h2 {
+            color: var(--SecondaryColor);
+            padding-block: 40px;
+            font-size: 2em;
+        }
+
+        .contact .contacgrid {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: 30% 45% 25%;
+            gap: 15px;
+            align-content: center;
+            justify-content: center;
+        }
+
+        .contact .contacgrid .contactcol {
+            text-align: center;
+            padding: 1.5em;
+            border-radius: 15px;
+            background-color: rgba(14, 68, 185, 0.25);
+            transition: var(--lazy);
+        }
+
+        .contact .contacgrid .contactcol:hover {
+            transform: translateY(-15px);
+            box-shadow: rgba(0, 170, 255, 0.4) 0px 5px, rgba(0, 170, 255, 0.3) 0px 10px, rgba(0, 170, 255, 0.2) 0px 15px, rgba(0, 170, 255, 0.1) 0px 20px, rgba(0, 170, 255, .054) 0px 25px;
+        }
+
+        .contactcol:nth-child(2) {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: 50% 50%;
+            justify-items: center;
+        }
+
+        .contact .contacgrid .contactcol .group {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--OffWhite);
+            font-size: 1.2em;
+            font-weight: 800;
+            padding: 0.5em;
+            margin-bottom: 10px;
+        }
+
+        .contact .contacgrid .contactcol .group i {
+            color: #FFC837;
+            font-size: 1.7em;
+        }
+
+        .contact .contacgrid .contactcol span a {
+            color: var(--SoftGray);
+            font-weight: 600;
+            font-size: 1.2em;
+        }
+
+        .contact .contacgrid .contactcol span.mysocial a i {
+            padding: 0;
+            line-height: 0;
+        }
+
+        .contact .contacgrid .contactcol span.mysocial a {
+            color: var(--LightGray);
+            font-size: 1.5em;
+            transition: var(--spring);
+            padding: 0.5em;
+        }
+
+        .contact .contacgrid .contactcol span.mysocial a:hover {
+            color: var(--main-color);
+        }
+
+        @media (max-width: 768px) {
+            .contact {
+                padding-block: 50px;
+            }
+
+            .contact .contacthead h2 {
+                color: var(--SecondaryColor);
+                padding-block: 25px;
+                font-size: 1.2em;
+            }
+
+            .contact .contacgrid {
+                grid-auto-flow: row;
+                grid-auto-columns: 100%;
+            }
+        }
+
+        /* End Contact Section */
+    </style>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="منصة سند: بوابة العملاء الذكية للمحامين والموكلين. نظام شامل لإدارة القضايا، التواصل الفوري، الوثائق الآمنة، والدعم القانوني المتكامل. ابدأ اليوم!">
+    <meta name="keywords"
+        content="منصة سند, بوابة العملاء, إدارة القضايا, محاماة, قانون, محامين, موكلين, استشارة قانونية">
+    <meta name="author" content="منصة سند">
+
+    <!-- Landing Page Title -->
+    <title>منصة سَنَد | بوابة العملاء الذكية</title>
+
+    <!-- Icon Liberary Link -->
+    <!-- Basic Icons -->
+    <link href="https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css" rel="stylesheet">
+    <!-- Filled Icons -->
+    <link href="https://cdn.boxicons.com/3.0.8/fonts/filled/boxicons-filled.min.css" rel="stylesheet">
+    <!-- Brand Icons -->
+    <link href="https://cdn.boxicons.com/3.0.8/fonts/brands/boxicons-brands.min.css" rel="stylesheet">
+
+    <!-- FAV Icon -->
+    <link rel="shortcut icon" href="https://res.cloudinary.com/ddsa4zlgp/image/upload/q_auto/f_auto/v1781466960/Fav_Icon-03_hmvsw8.svg" type="image/x-icon">
+
+    <!-- Aos Library Link -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- 
+        ========================= 
+        Start Landing Page
+        ========================= 
+    -->
+
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="sanad.html">
+                    <img src="https://res.cloudinary.com/ddsa4zlgp/image/upload/q_auto/f_auto/v1781466904/Sanad_Logo-05_yyy6wo.png" alt="منصة سَنَد">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">عن المنصة</a></li>
+                <li><a href="#features">مميزات المنصة</a></li>
+                <li><a href="#pricing">أسعار المنصة</a></li>
+                <li><a href="#contact">تواصل معي</a></li>
+            </ul>
+            <div class="menubtn">
+                <button class="open"><i class="bx bx-menu"></i></button>
+                <button class="close"><i class="bx bx-x"></i></button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <nav class="mobile">
+            <ul class="mobile-links">
+                <li><a href="#about">عن المنصة</a></li>
+                <li><a href="#features">مميزات المنصة</a></li>
+                <li><a href="#pricing">أسعار المنصة</a></li>
+                <li><a href="#contact">تواصل معي</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 
+        ========================= 
+        End Landing Page
+        ========================= 
+    -->
+
+    <!-- 
+        ========================= 
+        Start Hero Section
+        ========================= 
+    -->
+
+    <section class="hero">
+        <!-- The video -->
+        <video autoplay muted loop id="myVideo">
+            <source src="https://res.cloudinary.com/ddsa4zlgp/video/upload/q_auto/f_auto/v1781387604/Logo_ALoding_Screen_r4y6wt.mp4" type="video/mp4">
+        </video>
+        <div class="container">
+            <div class="row">
+                <div class="right">
+                    <h1>منصة سَنَد</h1>
+                    <p>بوابة العملاء الذكية للمحامين والموكلين. نظام شامل لإدارة القضايا، التواصل الفوري، الوثائق الآمنة، والدعم القانوني المتكامل. ابدأ اليوم!</p>
+                    <div class="hero-actions">
+                        <a href="#" class="btn primary">عن المنصة</a>
+                        <a href="#" class="btn secondary">مميزات المنصة</a>
+                    </div>
+                </div>
+                <div class="left">
+                    <img src="https://res.cloudinary.com/ddsa4zlgp/image/upload/q_auto/f_auto/v1781467014/Sanad_Hero_Img_ugndfz.png" alt="">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+        ========================= 
+        End Hero Section
+        ========================= 
+    -->
+
+    <!-- 
+        ========================= 
+        Start About Section
+        ========================= 
+    -->
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="row">
+                <div class="right">
+                    <img src="https://res.cloudinary.com/ddsa4zlgp/image/upload/q_auto/f_auto/v1781467003/Sanad_About_Img_ogdatc.png" alt="">
+                </div>
+                <div class="left">
+                    <div class="title">
+                        <p>
+                            <span>ــــ</span>
+                            <span>سَنَـد</span>
+                        </p>
+                        <h1>تعرف على النظام</h1>
+                    </div>
+                    <div class="ditails">
+                        <div class="slogan">
+                            <span class="word">شفـــافية،</span>
+                            <span class="word">أمــان،</span>
+                            <span class="word">أتمتــة</span>
+                        </div>
+
+                        <div class="info1">
+                            <h3>منصة "سَنَد": حيث تلتقي العدالة بالابتكار الرقمي</h3>
+                            <p>
+                                في عالم مليء بالتحديات القانونية والمواعيد الصارمة، يضيع وقت المحامين الثمين في الرد على اتصالات العملاء ومتابعة المستندات وترتيب الجداول بشكل يدوي. من هنا وُلدت منصة "سَنَد"؛ لتعيد صياغة تجربة الإدارة القانونية بالكامل.
+                            </p>
+                            <p>
+                                <strong>"سَنَد"</strong> ليست مجرد أداة إدارية، بل هي <strong> نظام متكامل (Legal CMS) </strong> مصمم خصيصاً لمكاتب المحاماة العصرية والشركات القانونية التي تطمح للريادة. تعمل المنصة كمركز عمليات مزدوج: من جهة، تمنح الإدارة والمحامين لوحة تحكم قوية وشاملة لإدارة كل تفاصيل القضايا، ومن جهة أخرى، توفر للعميل "بوابة إلكترونية ذكية" تبقيه على اطلاع دائم بكل مستجدات قضيته دون الحاجة لإجراء مكالمة هاتفية واحدة.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="info2">
+                <h3>
+                    لماذا "سَنَد" هي خيارك الأول؟
+                </h3>
+                <ul>
+                    <li>
+                        <strong>أتمتة توفر 70% من وقتك الإداري:</strong> ودّع الرسائل المتكررة حول (أين وصلت قضيتي؟). العميل الآن يدخل إلى بوابته الخاصة، يستعرض سير العمل، يقرأ ملاحظات المحامي، ويحمل مستنداته بضغطة زر.
+                    </li>
+                    <li>
+                        <strong>إدارة مستندات آمنة وذكية:</strong>خزانة رقمية مشفرة لكل عميل. يتم رفع العقود، المذكرات، والأحكام، مع توضيح حالة كل مستند (مقبول، قيد المراجعة، مطلوب إجراء). كل شيء مؤرشف وقابل للبحث الفوري.
+                    </li>
+                    <li>
+                        <strong>جدولة مواعيد خالية من التعقيد:</strong> من خلال قسم "مواعيدي"، يمكن للعميل حجز استشارة أو اجتماع، ويصل الطلب مباشرة إلى لوحة المحامي لقبوله وتحديده على الأجندة الرقمية المربوطة بالقضية.
+                    </li>
+                    <li>
+                        <strong>شفافية تبني ثقة مطلقة:</strong> عبر "سجل الملاحظات" ونظام الإشعارات اللحظية، يصل للعميل تنبيه فوري بأي تطور في ملفه، مما يعكس صورة احترافية لمكتبك تزيد من ولاء عملائك.
+                    </li>
+                </ul>
+            </div>
+
+            <h2 class="footer_title">باختصار، سَنَد تحول مكتبك من أروقة الورق والانتظار، إلى بيئة عمل رقمية سريعة، آمنة، وعالية الكفاءة.</h2>
+        </div>
+    </section>
+
+    <!-- 
+        ========================= 
+        End About Section
+        ========================= 
+    -->
+
+    <!-- 
+        ========================= 
+        Start Benefits Section
+        ========================= 
+    -->
+
+    <section class="benefits" id="features">
+        <div class="container">
+            <div class="benefithead">
+                <span>
+                    مميزات المنصة
+                </span>
+                <h2>لماذا تعتبر "سَنَد" الخيار الأمثل لمكتبك؟</h2>
+            </div>
+
+            <div class="benefitesgrid">
+                <div class="card">
+                    <div class="cardheader">
+                        <div class="group">
+                            <i class="bxf bx-crown"></i>
+                            <p>مميزات لوحة تحكم الإدارة والمحامين</p>
+                        </div>
+                        <span>Admin & Lawyer Panel</span>
+                    </div>
+                    <div class="cardbody">
+                        <ul>
+                            <li>
+                                <strong>إدارة شاملة للعملاء (CRM):</strong> أضف بيانات العملاء، نظّم ملفاتهم، واستعرض تاريخهم القانوني بالكامل عبر ملف تعريفي موحد يسهل الوصول إليه.
+                            </li>
+                            <li>
+                                <strong>نظام إدارة المستندات (DMS):</strong> ارفع العقود، المذكرات، والأحكام القضائية بسهولة. يمكنك تصنيف المستندات وتغيير حالتها (مقبول، قيد المراجعة، مطلوب إجراء) لتنظيم الأرشفة الإلكترونية.
+                            </li>
+                            <li>
+                                <strong>تنظيم المواعيد والأجندة:</strong> استقبل طلبات الاستشارات من العملاء، قم بقبولها أو إعادة جدولتها، وعيّن المحامي المختص لكل موعد بسلاسة.
+                            </li>
+                            <li>
+                                <strong>سجل الملاحظات والمتابعة:</strong> دوّن تفاصيل الجلسات والتحديثات القانونية، وشارك ما يلزم منها مع العميل لضمان الشفافية وإبقائه في الصورة.
+                            </li>
+                            <li>
+                                <strong>توزيع الصلاحيات المتطور:</strong> نظام أدوار دقيق يسمح لك بتخصيص الصلاحيات (مدير عام، محامٍ، موظف إداري) لضمان حجب القضايا الحساسة واقتصار رؤيتها على المختصين فقط.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="cardheader">
+                        <div class="group">
+                            <i class="bxf bx-group"></i>
+                            <p>مميزات البوابة الإلكترونية للعميل</p>
+                        </div>
+                        <span>Client Portal</span>
+                    </div>
+                    <div class="cardbody">
+                        <ul>
+                            <li>
+                                <strong>لوحة تحكم شخصية متكاملة:</strong> واجهة مريحة وسهلة الاستخدام تعرض للعميل إحصائيات سريعة وموجزاً لحالة قضاياه ومواعيده القادمة.
+                            </li>
+                            <li>
+                                <strong>الوصول الذاتي للمستندات:</strong> إمكانية تصفح، فلترة، وتحميل المستندات القانونية والعقود الخاصة به في أي وقت ومن أي جهاز دون الرجوع للمكتب.
+                            </li>
+                            <li>
+                                <strong>حجز المواعيد إلكترونياً:</strong> طلب مواعيد جديدة للاجتماعات عبر قسم "مواعيدي" وتحديد الأوقات المناسبة، مما يلغي عناء التنسيق الهاتفي.
+                            </li>
+                            <li>
+                                <strong>تتبع حالة القضايا لحظة بلحظة:</strong> الاطلاع على سجل التحديثات والملاحظات التي يضيفها المحامي فور كتابتها.
+                            </li>
+                            <li>
+                                <strong>تنبيهات الإشعارات الفورية:</strong> جرس إشعارات ذكي ينبه العميل تلقائياً عند رفع مستند جديد، تحديث حالة قضية، أو اقتراب موعد استشارة.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="cardheader">
+                        <div class="group">
+                            <i class="bxf bx-key-alt"></i>
+                            <p>المميزات التقنية والأمان</p>
+                        </div>
+                        <span>Technical & Security Features</span>
+                    </div>
+                    <div class="cardbody">
+                        <ul>
+                            <li>
+                                <strong>تشفير البيانات وحماية الخصوصية:</strong> لأننا ندرك حساسية القطاع القانوني، تم بناء النظام بأعلى معايير التشفير لحماية المستندات والبيانات من أي وصول غير مصرح به.
+                            </li>
+                            <li>
+                                <strong>تصميم متجاوب 100% (Responsive):</strong> واجهات عصرية تتكيف بشكل مثالي مع جميع الأجهزة (شاشات الكمبيوتر، الأجهزة اللوحية، والهواتف الذكية).
+                            </li>
+                            <li>
+                                <strong>هوية بصرية مخصصة (White-Label):</strong> إمكانية تخصيص المنصة بالكامل لتشمل الشعار الخاص بمكتبك، ألوان هويتك التجارية، واسم النطاق الخاص بك لتكون واجهتك الرقمية المستقلة.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+        ========================= 
+        End Benefits Section
+        ========================= 
+    -->
+
+    <!-- 
+        ========================= 
+        Start FAQs Section
+        ========================= 
+    -->
+
+    <section class="faq">
+        <div class="container">
+            <div class="faqhead">
+                <span>
+                    الأسئلة والأجوبة المتوقعة
+                </span>
+            </div>
+
+            <div class="faqcol">
+                <div class="accordion">
+                    <button class="faqhead">
+                        <h2>1. هل المنصة آمنة لحفظ المستندات والبيانات القانونية الحساسة؟</h2>
+                    </button>
+                    <div class="faqbody">
+                        <p>
+                            <strong>بكل تأكيد.</strong> منصة "سَنَد" مبنية باستخدام إطار العمل العالمي (Laravel)، وتعتمد على أحدث بروتوكولات التشفير وحماية قواعد البيانات. كل مستند يتم رفعه يخضع لنظام صلاحيات صارم، بحيث لا يمكن لأي شخص الاطلاع عليه سوى العميل صاحب الملف والمحامي الموكل بالقضية فقط.
+                        </p>
+                    </div>
+                </div>
+                <div class="accordion">
+                    <button class="faqhead">
+                        <h2>2. هل يحتاج عملائي إلى تحميل تطبيق على هواتفهم لاستخدام المنصة؟</h2>
+                    </button>
+                    <div class="faqbody">
+                        <p>
+                            <strong>لا حاجة لذلك.</strong> المنصة تعمل بنظام (Web-based Application) متجاوب بالكامل 100%. يمكن لعملائك الدخول إلى البوابة عبر أي متصفح من الهاتف المحمول، الجهاز اللوحي، أو الكمبيوتر بكل سلاسة وبواجهة مستخدم تبدو وكأنها تطبيق أصلي، مما يسهل عليهم الوصول من أي مكان وفي أي وقت.
+                        </p>
+                    </div>
+                </div>
+                <div class="accordion">
+                    <button class="faqhead">
+                        <h2>3. هل يمكن تخصيص المنصة لتعكس هوية مكتبي (شعار، ألوان، اسم نطاق)؟</h2>
+                    </button>
+                    <div class="faqbody">
+                        <p>
+                            <strong>نعم، المنصة تدعم التخصيص الكامل (White-Label).</strong> نوفر للشركات ومكاتب المحاماة نسخة مخصصة بالكامل تحمل شعارك الرسمي، ألوان هويتك البصرية، وتعمل على اسم النطاق الخاص بك (مثل: clients.yourlawfirm.com)، لتكون واجهتك الرسمية أمام عملائك.
+                        </p>
+                    </div>
+                </div>
+                <div class="accordion">
+                    <button class="faqhead">
+                        <h2>4. كيف يمكنني إبلاغ العميل بآخر تطورات القضية؟ هل يجب أن أراسله؟</h2>
+                    </button>
+                    <div class="faqbody">
+                        <p>
+                            <strong>النظام يقوم بذلك نيابة عنك.</strong> بمجرد أن يقوم المحامي بتغيير حالة القضية، إضافة ملاحظة جديدة، أو رفع مستند، يقوم نظام الإشعارات الذكي في "سَنَد" بإرسال تنبيه فوري للعميل داخل المنصة (ويمكن ربطه بالبريد الإلكتروني)، مما يضمن بقاء العميل في الصورة دون أي تدخل يدوي منك.
+                        </p>
+                    </div>
+                </div>
+                <div class="accordion">
+                    <button class="faqhead">
+                        <h2>5. مكتبنا يحتوي على عدد كبير من المحامين، هل يمكن تخصيص الصلاحيات؟</h2>
+                    </button>
+                    <div class="faqbody">
+                        <p>
+                            <strong>بالتأكيد.</strong> المنصة مزودة بنظام "أدوار وصلاحيات" متقدم. يمكنك كمدير عام الاطلاع على كافة البيانات، بينما يمكنك منح كل محامٍ صلاحية رؤية وإدارة القضايا والعملاء الموكلين إليه فقط، بالإضافة لصلاحيات مخصصة للمساعدين القانونيين.
+                        </p>
+                    </div>
+                </div>
+                <div class="accordion">
+                    <button class="faqhead">
+                        <h2>6. هل يتطلب النظام خبرة تقنية لتشغيله أو إدارة العملاء من خلاله؟</h2>
+                    </button>
+                    <div class="faqbody">
+                        <p>
+                            <strong>إطلاقاً.</strong> صُممت واجهات الإدارة لتكون بديهية وسهلة الاستخدام لأقصى درجة. لا يحتاج فريقك لأي معرفة تقنية؛ فكل شيء يعمل بنظام السحب والإفلات والأزرار الواضحة. كما أننا نوفر دليل استخدام شامل (Documentation) يوضح كل تفاصيل النظام بخطوات بسيطة.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+        ========================= 
+        End FAQs Section
+        ========================= 
+    -->
+
+    <!-- 
+        ========================= 
+        Start Price List Section
+        ========================= 
+    -->
+
+    <section class="pricelist" id="pricing">
+        <div class="container">
+            <div class="benefithead">
+                <span>
+                    أسعار الشراء
+                </span>
+                <h2>اختر الباقة المناسبة لحجم أعمالك، <br> وابدأ بتحويل مكتبك القانوني إلى العصر الرقمي اليوم.</h2>
+            </div>
+
+            <div class="pricelistgride">
+                <div class="card">
+                    <div class="title-card">
+                        <p>موصى به</p>
+                        <i class="bxf bx-sparkles" ></i>
+                    </div>
+                    <div class="card-content">
+                        <p class="title">باقة التّأسِيس</p>
+                        <p class="plain">
+                            <span>$1499</span>
+                            <span>/ لمرة واحدة</span>
+                        </p>
+                        <p class="description">مكاتب المحاماة والشركات القانونية المتوسطة.</p>
+                        <button class="card-btn" onclick="window.open('https://wa.me/201115480338','_blank')">حجز المنصة</button>
+                        <div class="card-separate">
+                            <div class="separate"></div>
+                            <p>المميزات</p>
+                            <div class="separate"></div>
+                        </div>
+                        <div class="card-list-features">
+                            <div class="option">
+                                <i class="bx bx-checkbox-checked"></i>
+                                <p>الكود المصدري الكامل (Full Source Code)</p>
+                            </div>
+                            <div class="option">
+                                <i class="bx bx-checkbox-checked"></i>
+                                <p>ملف قاعدة البيانات (MySQL)التوثيق الفني للتركيب</p>
+                            </div>
+                            <div class="option">
+                                <i class="bx bx-checkbox-checked"></i>
+                                <p>تحديثات مجانية مستقبلاً</p>
+                            </div>
+                            <div class="option">
+                                <i class="bx bx-checkbox-checked"></i>
+                                <p>تثبيت المنصة بالكامل على سيرفرك الخاص</p>
+                            </div>
+                            <div class="option">
+                                <i class="bx bx-checkbox-checked"></i>
+                                <p>تخصيص الهوية (شعارك وألوان مكتبك)</p>
+                            </div>
+                            <div class="option">
+                                <i class="bx bx-checkbox-checked"></i>
+                                <p>ربط اسم النطاق الخاص بك (Domain)</p>
+                            </div>
+                            <div class="option">
+                                <i class="bx bx-checkbox-checked"></i>
+                                <p>دعم فني مجاني لمدة 3 أشهر</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <p class="title">باقة الصَّرْح</p>
+                        <p class="plain">
+                            <span>$2499</span>
+                            <span>/ لمرة واحدة</span>
+                        </p>
+                        <p class="description">الشركات القانونية الكبرى والمجموعات الاستشارية.</p>
+                        <button class="card-btn" onclick="window.open('https://wa.me/201115480338','_blank')">حجز المنصة</button>
+                        <div class="card-separate">
+                            <div class="separate"></div>
+                            <p>المميزات</p>
+                            <div class="separate"></div>
+                        </div>
+                        <div class="card-list-features">
+                            <div class="option">
+                                <i class="bx bx-checkbox-checked"></i>
+                                <p>كل ما تشمله الباقة المتكاملة</p>
+                            </div>
+                            <div class="option">
+                                <i class="bx bx-checkbox-checked"></i>
+                                <p>تعديلات برمجية خاصة حسب رغبتك</p>
+                            </div>
+                            <div class="option">
+                                <i class="bx bx-checkbox-checked"></i>
+                                <p>ربط بوابات دفع إلكترونية محليّة</p>
+                            </div>
+                            <div class="option">
+                                <i class="bx bx-checkbox-checked"></i>
+                                <p>استضافة سحابية عالية الأمان لمدة سنة</p>
+                            </div>
+                            <div class="option">
+                                <i class="bx bx-checkbox-checked"></i>
+                                <p>اتفاقية مستوى الخدمة ودعم فني ممتد</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+        ========================= 
+        End Price List Section
+        ========================= 
+    -->
+
+    <!-- 
+        ========================= 
+        Start Contact Section
+        ========================= 
+    -->
+
+    <section class="contact">
+        <div class="container">
+            <div class="contacthead">
+                <span>
+                    تواصل معي
+                </span>
+                <h2>لمزيد من التقاصيل والحصول على خصم اضافي</h2>
+            </div>
+            <div class="contacgrid">
+                <div class="contactcol">
+                    <div class="group">
+                        <i class="bxl bx-gmail"></i>
+                        <p>الإيميل</p>
+                    </div>
+                    <span>
+                        <a href="mailto:iabuseada4@gmail.com">iabuseada4@gmail.com</a>
+                    </span>
+                </div>
+                <div class="contactcol">
+                    <div class="im">
+                        <div class="group">
+                            <i class="bxl bx-whatsapp"></i>
+                            <p>واتساب</p>
+                        </div>
+                        <span class="whatsapp">
+                            <a href="https://wa.me/201115480338">00201115480338</a>
+                        </span>
+                    </div>
+                    <div class="im">
+                        <div class="group">
+                            <i class="bxl bx-telegram"></i>
+                            <p>تليجرام</p>
+                        </div>
+                        <span>
+                            <a href="https://t.me/abuseada">abuseada@</a>
+                        </span>
+                    </div>
+                </div>
+                <div class="contactcol">
+                    <div class="group">
+                        <i class="bxf bx-hashtag"></i>
+                        <p>السوشيال ميديا</p>
+                    </div>
+                    <span class="mysocial"> <a href="https://www.linkedin.com/in/abuseada/"><i class="bxl bx-linkedin"></i></a> </span>
+                    <span class="mysocial"> <a href="https://x.com/abuseadadzn"><i class="bxl bx-twitter-x"></i></a> </span>
+                    <span class="mysocial"> <a href="https://www.instagram.com/abuseadadzn"><i class="bxl bx-instagram"></i></a> </span>
+                    <span class="mysocial"> <a href="https://www.facebook.com/abuse3da/"><i class="bxl bx-facebook"></i></a> </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+        ========================= 
+        End Contact Section
+        ========================= 
+    -->
+        
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Initialize AOS library
+        AOS.init();
+
+        // My JS Script Write Here (Start)
+
+        const faqCard = document.querySelectorAll('.accordion');
+
+        faqCard.forEach(e => {
+            const faqheader = e.querySelector('.faqhead');
+            const faqbody = e.querySelector('.faqbody');
+
+            faqheader.addEventListener('click', j => {
+                const isOpen = e.classList.contains('active');
+
+                // collapse all
+                faqCard.forEach(i => {
+                    i.classList.remove('active');
+                    i.querySelector('.faqbody').style.maxHeight = null;
+                });
+
+                // ecpand clicked
+                if(!isOpen) {
+                    e.classList.add('active');
+                    faqbody.style.maxHeight = ContentVisibilityAutoStateChangeEvent.scrollHeight + "px";
+                }
+            });
+        });
+
+        /*
+            ==================================================
+            ==================================================
+        */
+
+        const menuBtn = document.querySelector('.menubtn');
+        const open = document.querySelector('.open');
+        const close = document.querySelector('.close');
+        const menu = document.querySelector('.mobile-links');
+
+        open.addEventListener('click', () => {
+            menuBtn.classList.add('active');
+            menu.classList.add('active');
+        })
+        
+        close.addEventListener('click', () => {
+            menuBtn.classList.remove('active');
+            menu.classList.remove('active');
+        })
+
+        // My JS Script Write Here (End)
+    </script>
+
+</body>
+
+</html>
